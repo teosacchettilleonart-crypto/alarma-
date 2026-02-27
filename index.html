@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Alarma</title>
+</head>
+<body>
+
+    <input type="number" id="tiempoElegido">
+    <button onclick="comenzarTiempo()">Alarma</button>
+    <h1 style="color: red;" id="textoAlarma">Apagado</h1>
+
+    <audio id="audioAlarma" preload="auto">
+        <source src="alarma.mp3" type="audio/mpeg">
+        sonido no habilitado
+    </audio>
+
+    <script>
+        let elementoSegundos = document.getElementById("tiempoElegido");
+        let elementoTextoAlarma = document.getElementById("textoAlarma");
+        let elementoAudioAlarma = document.getElementById("audioAlarma");
+
+        function comenzarTiempo(){
+            elementoAudioAlarma.play().then(() => {
+                elementoAudioAlarma.pause();
+                elementoAudioAlarma.currentTime = 0;
+            }).catch(e => console.log(e));
+
+            setTimeout(tiempoCumplido, 1000 * elementoSegundos.value);
+        }
+
+        function tiempoCumplido(){
+            elementoTextoAlarma.textContent = "¡Tiempo cumplido!";
+            elementoTextoAlarma.style.color = "green";
+            elementoAudioAlarma.play();
+        }
+
+    </script>
+
+</body>
+</html>
